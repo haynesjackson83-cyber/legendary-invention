@@ -1,7 +1,28 @@
-const funnelSteps = [
-  "Company overview",
+const journeyPreview = ["Apply", "Overview", "Interview", "Licensing", "Training", "Production"];
+
+const trustItems = ["Structured Training", "Qualified Leads", "Remote Opportunity", "Leadership Development"];
+
+const agentResponsibilities = [
+  "Meet with prospective clients who requested information or agreed to a conversation.",
+  "Explain life insurance and benefit options in clear, practical language.",
+  "Identify household needs and help families compare suitable protection strategies.",
+  "Complete applications accurately and follow carrier compliance requirements.",
+  "Attend coaching, product training, and skill-development sessions.",
+  "Build leadership skills over time by learning how to train and support others.",
+];
+
+const disclosures = [
+  "Commission-based compensation",
+  "No guaranteed salary or hourly wage",
+  "Earnings vary by performance",
+  "Life insurance licensing is required",
+  "Unlicensed applicants may complete the licensing process if selected",
+];
+
+const processSteps = [
+  "Company Overview",
   "Interview",
-  "Final interview",
+  "Final Interview",
   "Hired",
   "Study",
   "Exam",
@@ -9,167 +30,375 @@ const funnelSteps = [
   "Training",
   "Coded",
   "Producing",
-  "Training and recruiting",
+  "Training and Recruiting",
 ];
 
-const phaseOneFeatures = [
-  "Homepage built for mobile-first conversion",
-  "Opportunity information with expectations and next steps",
-  "Clear disclosures for licensing and income expectations",
-  "FAQ for common applicant objections",
-  "Application form for interested candidates",
-  "Thank-you page experience after submission",
-  "Contact section for direct follow-up",
+const successTraits = [
+  "Coachable",
+  "Consistent",
+  "Comfortable speaking with people",
+  "Self-directed",
+  "Willing to learn sales",
+  "Able to handle performance-based compensation",
+];
+
+const notFitItems = [
+  "People requiring guaranteed hourly pay",
+  "People unwilling to obtain a license",
+  "People unwilling to speak with clients",
+  "People who cannot consistently attend training",
+  "People looking for effortless income",
+];
+
+const firstThirtyDays = [
+  "Learn the opportunity",
+  "Complete licensing steps",
+  "Begin product and sales training",
+  "Practice the presentation",
+  "Begin supported field activity",
 ];
 
 const faqs = [
   {
-    question: "Do I need life insurance experience?",
+    question: "Is this commission-only?",
     answer:
-      "No. Phase 1 focuses on helping motivated applicants understand the opportunity, licensing path, and training process before they apply.",
+      "Yes. Compensation is commission-based, not salary or hourly. Earnings depend on licensing, activity, production, market conditions, and performance.",
   },
   {
-    question: "What happens after I apply?",
+    question: "Is this a W-2 position?",
     answer:
-      "The current funnel moves from company overview to interview, final interview, hiring, study, exam, licensing, training, coding, production, and eventually training and recruiting others.",
+      "No. This is an independent contractor opportunity for candidates selected to move forward.",
   },
   {
-    question: "Are future dashboard or automation tools available now?",
+    question: "Do I need a license?",
     answer:
-      "Not yet. Applicant dashboards, analytics, recruiter accounts, referral tracking, and email or text automation are reserved for future phases after Phase 1 is live and tested.",
+      "A life insurance license is required before writing business. Unlicensed applicants may complete the licensing process if selected.",
+  },
+  {
+    question: "Is the position remote?",
+    answer:
+      "The opportunity can include remote activity, virtual meetings, and remote training, subject to state licensing and team expectations.",
+  },
+  {
+    question: "Is prior experience required?",
+    answer:
+      "Prior insurance experience is not required. Coachability, consistency, communication skills, and willingness to learn are important.",
+  },
+  {
+    question: "Are earnings guaranteed?",
+    answer:
+      "No. Earnings are not guaranteed and vary by individual performance, licensing status, submitted business, and carrier approvals.",
+  },
+  {
+    question: "Is recruiting required immediately?",
+    answer:
+      "No. The initial focus is learning the business, becoming licensed, training, and producing before leadership and recruiting responsibilities expand.",
+  },
+  {
+    question: "What happens after applying?",
+    answer:
+      "Selected applicants are invited into the company overview and interview process before any licensing or onboarding steps begin.",
   },
 ];
 
 export default function Home() {
   return (
-    <main>
-      <section className="bg-[linear-gradient(135deg,#0f766e_0%,#102033_100%)] px-6 py-16 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 lg:flex-row lg:items-center">
-          <div className="flex-1">
-            <p className="mb-4 inline-flex rounded-full bg-white/15 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-amber-200">
-              Phase 1 Recruiting Website
-            </p>
-            <h1 className="text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-              Build a career helping families protect what matters most.
+    <main className="min-h-screen overflow-hidden bg-[#07111f] text-slate-100">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07111f]/90 backdrop-blur-xl">
+        <nav aria-label="Primary navigation" className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+          <a className="text-base font-black tracking-[0.18em] text-white uppercase" href="#top">
+            Giddens Organization
+          </a>
+          <div className="hidden items-center gap-7 text-sm font-semibold text-slate-300 lg:flex">
+            <a className="transition hover:text-white" href="#opportunity">Opportunity</a>
+            <a className="transition hover:text-white" href="#process">Process</a>
+            <a className="transition hover:text-white" href="#fit">Who We&apos;re Looking For</a>
+            <a className="transition hover:text-white" href="#faq">FAQ</a>
+          </div>
+          <a className="rounded-sm border border-emerald-300/50 px-4 py-2 text-sm font-bold text-emerald-100 transition hover:border-emerald-200 hover:bg-emerald-300/10" href="#apply">
+            Apply Now
+          </a>
+        </nav>
+      </header>
+
+      <section className="relative px-5 pb-20 pt-16 sm:px-8 lg:px-10 lg:pb-28 lg:pt-24" id="top">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_15%,rgba(16,185,129,0.18),transparent_34%),radial-gradient(circle_at_20%_0%,rgba(59,130,246,0.12),transparent_32%)]" />
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="animate-rise">
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.28em] text-emerald-300">Life Insurance Recruiting</p>
+            <h1 className="max-w-4xl text-5xl font-black leading-[0.96] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
+              Build a Career That Rewards Performance
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-100">
-              Learn the life insurance recruiting opportunity, see the path from first overview to production, and apply for a conversation with our team.
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+              Join a performance-driven life insurance sales organization offering structured training, qualified leads, leadership development, and the opportunity to build long-term income.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a className="rounded-full bg-amber-400 px-6 py-3 text-center font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-amber-300" href="#apply">
-                Apply now
+            <p className="mt-5 max-w-2xl border-l-2 border-emerald-300/70 pl-4 text-sm font-semibold leading-6 text-slate-300">
+              Independent contractor opportunity. Commission-based compensation. Life insurance licensing required.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a className="bg-emerald-300 px-6 py-3 text-center text-sm font-black uppercase tracking-[0.16em] text-slate-950 transition hover:bg-emerald-200" href="#apply">
+                Apply for Consideration
               </a>
-              <a className="rounded-full border border-white/30 px-6 py-3 text-center font-bold text-white transition hover:bg-white/10" href="#opportunity">
-                View opportunity
+              <a className="border border-white/20 px-6 py-3 text-center text-sm font-black uppercase tracking-[0.16em] text-white transition hover:border-white/50 hover:bg-white/5" href="#process">
+                See How It Works
               </a>
             </div>
           </div>
-          <div className="rounded-3xl bg-white p-6 text-slate-950 shadow-2xl lg:w-[24rem]">
-            <p className="text-sm font-bold uppercase tracking-wide text-teal-700">Current funnel</p>
-            <ol className="mt-4 space-y-3">
-              {funnelSteps.map((step, index) => (
-                <li className="flex items-center gap-3" key={step}>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-sm font-black text-teal-800">
+
+          <aside aria-label="Recruiting journey preview" className="animate-rise-delay border border-white/10 bg-white/[0.035] p-5 shadow-2xl shadow-black/30 backdrop-blur">
+            <div className="border-b border-white/10 pb-5">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-emerald-300">Recruiting Journey</p>
+              <h2 className="mt-3 text-2xl font-black tracking-tight text-white">From first conversation to production.</h2>
+            </div>
+            <ol className="mt-6 space-y-4">
+              {journeyPreview.map((step, index) => (
+                <li className="group grid grid-cols-[2.5rem_1fr] items-center gap-4" key={step}>
+                  <span className="flex h-10 w-10 items-center justify-center border border-emerald-300/35 text-sm font-black text-emerald-200 transition group-hover:border-emerald-200 group-hover:bg-emerald-300/10">
                     {index + 1}
                   </span>
-                  <span className="font-semibold">{step}</span>
+                  <span className="border-b border-white/10 pb-4 text-lg font-bold text-slate-100">{step}</span>
                 </li>
               ))}
             </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-14 sm:px-8 lg:px-12" id="opportunity">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_0.8fr]">
-          <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-bold uppercase tracking-wide text-teal-700">Opportunity information</p>
-            <h2 className="mt-3 text-3xl font-black text-slate-950">A focused path from applicant to producing agent.</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-700">
-              This public recruiting website is designed to convert qualified visitors into applicants by explaining the business, clarifying the licensing journey, and setting expectations before the first interview.
-            </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {phaseOneFeatures.map((feature) => (
-                <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200" key={feature}>
-                  <p className="font-bold text-slate-950">{feature}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <aside className="rounded-3xl bg-teal-900 p-8 text-white shadow-sm">
-            <p className="text-sm font-bold uppercase tracking-wide text-amber-200">Disclosures</p>
-            <h2 className="mt-3 text-3xl font-black">Know the requirements.</h2>
-            <p className="mt-4 leading-7 text-teal-50">
-              Life insurance sales generally require state licensing, exam completion, carrier appointment, ongoing training, and compliance with applicable rules. Income is not guaranteed and depends on effort, licensing status, market conditions, and production.
-            </p>
           </aside>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-14 sm:px-8 lg:px-12" id="faq">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-bold uppercase tracking-wide text-teal-700">FAQ</p>
-          <h2 className="mt-3 text-3xl font-black text-slate-950">Questions applicants ask first.</h2>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {faqs.map((faq) => (
-              <article className="rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200" key={faq.question}>
-                <h3 className="text-xl font-black text-slate-950">{faq.question}</h3>
-                <p className="mt-3 leading-7 text-slate-700">{faq.answer}</p>
+      <section aria-label="Opportunity highlights" className="border-y border-white/10 bg-white/[0.03] px-5 py-6 sm:px-8 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {trustItems.map((item) => (
+            <div className="border-l border-emerald-300/40 px-4 py-3" key={item}>
+              <p className="text-sm font-black uppercase tracking-[0.18em] text-slate-100">{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-5 py-20 sm:px-8 lg:px-10" id="opportunity">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-emerald-300">The Opportunity</p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">What agents actually do.</h2>
+            <p className="mt-5 text-lg leading-8 text-slate-300">
+              This is a client-facing sales opportunity for people who want a structured path into life insurance production, leadership development, and long-term business building.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-3">
+            {agentResponsibilities.map((item) => (
+              <article className="bg-[#0a1627] p-6 transition hover:bg-[#0d1b30]" key={item}>
+                <p className="text-base font-semibold leading-7 text-slate-200">{item}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-14 sm:px-8 lg:px-12" id="apply">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
+      <section className="px-5 pb-20 sm:px-8 lg:px-10" aria-labelledby="disclosure-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 border border-emerald-300/20 bg-[linear-gradient(135deg,rgba(16,185,129,0.12),rgba(15,23,42,0.18))] p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:p-10">
           <div>
-            <p className="text-sm font-bold uppercase tracking-wide text-teal-700">Application form</p>
-            <h2 className="mt-3 text-3xl font-black text-slate-950">Start with a simple conversation.</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-700">
-              Submit your information and the recruiting team can follow up with the company overview and interview process. After submission, applicants should see a thank-you page in the completed Phase 1 flow.
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-emerald-300">Transparency</p>
+            <h2 className="mt-4 text-3xl font-black tracking-[-0.035em] text-white sm:text-4xl" id="disclosure-heading">
+              Compensation and licensing disclosure
+            </h2>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {disclosures.map((item) => (
+              <li className="border border-white/10 bg-[#07111f]/70 p-4 text-sm font-bold uppercase tracking-[0.12em] text-slate-200" key={item}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-[#050b14] px-5 py-20 sm:px-8 lg:px-10" id="process">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-emerald-300">Process</p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">A clear path before production.</h2>
+          </div>
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, index) => (
+              <li className="relative border border-white/10 bg-white/[0.035] p-5 transition hover:-translate-y-1 hover:border-emerald-300/35 hover:bg-white/[0.055]" key={step}>
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-emerald-300">Step {String(index + 1).padStart(2, "0")}</span>
+                <p className="mt-4 text-xl font-black text-white">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="px-5 py-20 sm:px-8 lg:px-10" id="fit">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.85fr]">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-emerald-300">Who We&apos;re Looking For</p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">Who succeeds here.</h2>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {successTraits.map((trait) => (
+                <article className="border border-white/10 bg-white/[0.035] p-5 transition hover:border-emerald-300/35 hover:bg-white/[0.055]" key={trait}>
+                  <h3 className="text-xl font-black text-white">{trait}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+          <aside className="border border-amber-200/20 bg-amber-200/[0.04] p-6 sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-amber-200">Not a fit</p>
+            <h2 className="mt-4 text-3xl font-black tracking-[-0.035em] text-white">Who should not apply.</h2>
+            <ul className="mt-8 space-y-4">
+              {notFitItems.map((item) => (
+                <li className="border-b border-white/10 pb-4 text-base font-semibold leading-7 text-slate-300" key={item}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section className="border-y border-white/10 bg-white/[0.03] px-5 py-20 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-emerald-300">First 30 Days</p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">A realistic starting progression.</h2>
+          </div>
+          <div className="mt-12 grid gap-4 lg:grid-cols-5">
+            {firstThirtyDays.map((item, index) => (
+              <article className="border-t border-emerald-300/40 bg-[#07111f] p-5" key={item}>
+                <span className="text-sm font-black text-emerald-300">0{index + 1}</span>
+                <h3 className="mt-4 text-xl font-black text-white">{item}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-20 sm:px-8 lg:px-10" id="faq">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-emerald-300">FAQ</p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">Direct answers before you apply.</h2>
+          </div>
+          <div className="mt-12 grid gap-4 lg:grid-cols-2">
+            {faqs.map((faq) => (
+              <details className="group border border-white/10 bg-white/[0.035] p-5 transition hover:border-emerald-300/30" key={faq.question}>
+                <summary className="cursor-pointer list-none text-lg font-black text-white marker:hidden">
+                  <span className="flex items-center justify-between gap-4">
+                    {faq.question}
+                    <span className="text-emerald-300 transition group-open:rotate-45">+</span>
+                  </span>
+                </summary>
+                <p className="mt-4 leading-7 text-slate-300">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#050b14] px-5 py-20 sm:px-8 lg:px-10" id="apply">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-emerald-300">Apply</p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">Apply for consideration.</h2>
+            <p className="mt-5 text-lg leading-8 text-slate-300">
+              Submit your information for review. Selected applicants will move into the company overview and interview process.
             </p>
           </div>
-          <form className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="font-bold text-slate-800">
-                First name
-                <input className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" name="firstName" placeholder="Jane" type="text" />
+          <form action="/thank-you" className="grid gap-5 border border-white/10 bg-white/[0.035] p-5 sm:grid-cols-2 sm:p-7">
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Full name
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="fullName" required type="text" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Phone
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="phone" required type="tel" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Email
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="email" required type="email" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              State
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="state" required type="text" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Current occupation
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="currentOccupation" type="text" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Insurance license status
+              <select className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition focus:border-emerald-300" name="licenseStatus" required>
+                <option value="">Select status</option>
+                <option>Currently licensed</option>
+                <option>Previously licensed</option>
+                <option>Not licensed</option>
+              </select>
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Sales experience
+              <select className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition focus:border-emerald-300" name="salesExperience" required>
+                <option value="">Select experience</option>
+                <option>None</option>
+                <option>Some sales experience</option>
+                <option>Experienced salesperson</option>
+              </select>
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Weekly availability
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="weeklyAvailability" required type="text" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Earliest start date
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition focus:border-emerald-300" name="earliestStartDate" type="date" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300">
+              Referral source
+              <input className="mt-2 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="referralSource" type="text" />
+            </label>
+            <label className="text-sm font-bold uppercase tracking-[0.12em] text-slate-300 sm:col-span-2">
+              Why are you considering this opportunity?
+              <textarea className="mt-2 min-h-32 w-full border border-white/10 bg-[#07111f] px-4 py-3 text-base normal-case tracking-normal text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-300" name="motivation" required />
+            </label>
+            <fieldset className="space-y-3 border border-white/10 p-4 sm:col-span-2">
+              <legend className="px-2 text-sm font-bold uppercase tracking-[0.12em] text-slate-300">Required acknowledgments</legend>
+              <label className="flex gap-3 text-sm font-semibold leading-6 text-slate-300">
+                <input className="mt-1 h-4 w-4 accent-emerald-300" name="ackCommission" required type="checkbox" />
+                I understand this is commission-based.
               </label>
-              <label className="font-bold text-slate-800">
-                Last name
-                <input className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" name="lastName" placeholder="Smith" type="text" />
+              <label className="flex gap-3 text-sm font-semibold leading-6 text-slate-300">
+                <input className="mt-1 h-4 w-4 accent-emerald-300" name="ackLicensing" required type="checkbox" />
+                I understand licensing is required.
               </label>
-              <label className="font-bold text-slate-800 sm:col-span-2">
-                Email
-                <input className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" name="email" placeholder="jane@example.com" type="email" />
+              <label className="flex gap-3 text-sm font-semibold leading-6 text-slate-300">
+                <input className="mt-1 h-4 w-4 accent-emerald-300" name="ackEarnings" required type="checkbox" />
+                I understand earnings are not guaranteed.
               </label>
-              <label className="font-bold text-slate-800 sm:col-span-2">
-                Phone
-                <input className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" name="phone" placeholder="(555) 555-5555" type="tel" />
-              </label>
-            </div>
-            <button className="mt-6 w-full rounded-full bg-teal-700 px-6 py-3 font-black text-white transition hover:bg-teal-800" type="button">
-              Request interview information
+            </fieldset>
+            <button className="bg-emerald-300 px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-slate-950 transition hover:bg-emerald-200 sm:col-span-2" type="submit">
+              Submit Application
             </button>
           </form>
         </div>
       </section>
 
-      <section className="bg-slate-950 px-6 py-14 text-white sm:px-8 lg:px-12" id="contact">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <footer className="border-t border-white/10 px-5 py-10 sm:px-8 lg:px-10" id="contact">
+        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
           <div>
-            <p className="text-sm font-bold uppercase tracking-wide text-amber-200">Contact</p>
-            <h2 className="mt-3 text-3xl font-black">Ready to learn more?</h2>
-            <p className="mt-3 max-w-2xl text-slate-300">
-              Contact the recruiting team to confirm fit, next steps, and licensing requirements in your state.
-            </p>
+            <p className="text-lg font-black uppercase tracking-[0.18em] text-white">Giddens Organization</p>
+            <p className="mt-4 text-sm leading-6 text-slate-400">A performance-driven life insurance sales organization focused on training, production, and leadership development.</p>
           </div>
-          <a className="rounded-full bg-white px-6 py-3 text-center font-black text-slate-950 transition hover:bg-slate-200" href="mailto:recruiting@example.com">
-            recruiting@example.com
-          </a>
+          <div>
+            <p className="text-sm font-black uppercase tracking-[0.18em] text-emerald-300">Contact</p>
+            <a className="mt-4 inline-block text-slate-300 transition hover:text-white" href="mailto:recruiting@example.com">recruiting@example.com</a>
+          </div>
+          <div>
+            <a className="text-sm font-bold text-slate-300 underline-offset-4 transition hover:text-white hover:underline" href="#top">Privacy link placeholder</a>
+            <p className="mt-4 text-xs leading-6 text-slate-500">
+              Compensation disclaimer: this is an independent contractor, commission-based opportunity. No earnings, salary, or hourly wage are guaranteed. Licensing and carrier approval are required before production.
+            </p>
+            <p className="mt-4 text-xs text-slate-500">© 2026 Giddens Organization. All rights reserved.</p>
+          </div>
         </div>
-      </section>
+      </footer>
     </main>
   );
 }
