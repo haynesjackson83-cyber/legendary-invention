@@ -3,6 +3,11 @@
 :root {
   --background: #07111f;
   --foreground: #f8fafc;
+  --background: #f8fafc;
+  --foreground: #102033;
+  --brand: #0f766e;
+  --brand-dark: #115e59;
+  --accent: #f59e0b;
 }
 
 * {
